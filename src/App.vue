@@ -6,10 +6,12 @@
 
     <main class="container mx-auto px-4">
       <div
-        v-if="postsStore.isLoading && !postsStore.posts.length"
-        class="text-center"
+        v-if="
+          (postsStore.isLoading || usersStore.isLoading) &&
+          !postsStore.posts.length
+        "
       >
-        <p class="text-lg animate-pulse">Загрузка данных...</p>
+        <SkeletonLoader />
       </div>
 
       <div
@@ -17,9 +19,6 @@
         class="text-center text-red-500"
       >
         <p>Не удалось загрузить данные. Пожалуйста, попробуйте позже.</p>
-        <p class="text-sm mt-2">
-          {{ postsStore.error?.message || usersStore.error?.message }}
-        </p>
       </div>
 
       <div v-else>
@@ -38,6 +37,7 @@ import { useUsersStore } from '@/stores/users'
 import TheHeader from '@/components/TheHeader.vue'
 import PostsTable from '@/components/PostsTable.vue'
 import UserCardModal from '@/components/UserCardModal.vue'
+import SkeletonLoader from '@/components/SkeletonLoader.vue'
 
 const postsStore = usePostsStore()
 const usersStore = useUsersStore()

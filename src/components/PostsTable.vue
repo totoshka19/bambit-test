@@ -4,7 +4,7 @@
     class="mx-auto overflow-auto rounded-lg shadow-lg border border-slate-200 dark:border-slate-700"
     :style="{
       maxWidth: `${TABLE_MAX_WIDTH_PX}px`,
-      maxHeight: `${TABLE_MAX_HEIGHT_PX}px`
+      maxHeight: `${TABLE_MAX_HEIGHT_PX}px`,
     }"
   >
     <table
@@ -54,7 +54,10 @@
           </td>
           <td
             class="px-4 py-2 max-w-0 truncate cursor-pointer hover:underline"
-            :class="{ 'text-emerald-600 dark:text-emerald-400 font-semibold': usersStore.isUserViewed(post.userId) }"
+            :class="{
+              'text-emerald-600 dark:text-emerald-400 font-semibold':
+                usersStore.isUserViewed(post.userId),
+            }"
             :title="getUserEmail(post.userId)"
             @click="openUserModal(post.userId)"
           >

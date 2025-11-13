@@ -7,22 +7,44 @@
         @click.self="modalStore.closeModal()"
       >
         <!-- @click.self - сработает только при клике на сам фон (backdrop), но не на дочерние элементы -->
-        <div class="bg-white dark:bg-slate-800 rounded-lg shadow-xl p-6 w-full max-w-md text-slate-800 dark:text-slate-200">
-          <h2 class="text-2xl font-bold mb-4 text-emerald-600 dark:text-emerald-400">
+        <div
+          class="bg-white dark:bg-slate-800 rounded-lg shadow-xl p-6 w-full max-w-md text-slate-800 dark:text-slate-200"
+        >
+          <h2
+            class="text-2xl font-bold mb-4 text-emerald-600 dark:text-emerald-400"
+          >
             Карточка пользователя
           </h2>
 
           <div v-if="selectedUser" class="space-y-3">
-            <p><strong>Имя: </strong> {{ selectedUser.name || 'Не указано' }}</p>
-            <p><strong>Логин: </strong> {{ selectedUser.username || 'Не указан' }}</p>
-            <p><strong>Email: </strong> {{ selectedUser.email || 'Не указан' }}</p>
-            <p><strong>Телефон: </strong> {{ selectedUser.phone || 'Не указан' }}</p>
-            <p><strong>Веб-сайт: </strong>
-              <a :href="websiteUrl" target="_blank" rel="noopener noreferrer" class="text-orange-500 hover:underline">
+            <p>
+              <strong>Имя: </strong> {{ selectedUser.name || 'Не указано' }}
+            </p>
+            <p>
+              <strong>Логин: </strong>
+              {{ selectedUser.username || 'Не указан' }}
+            </p>
+            <p>
+              <strong>Email: </strong> {{ selectedUser.email || 'Не указан' }}
+            </p>
+            <p>
+              <strong>Телефон: </strong> {{ selectedUser.phone || 'Не указан' }}
+            </p>
+            <p>
+              <strong>Веб-сайт: </strong>
+              <a
+                :href="websiteUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-orange-500 hover:underline"
+              >
                 {{ selectedUser.website || 'Не указан' }}
               </a>
             </p>
-            <p><strong>Компания:</strong> {{ selectedUser.company?.name || 'Не указана' }}</p>
+            <p>
+              <strong>Компания:</strong>
+              {{ selectedUser.company?.name || 'Не указана' }}
+            </p>
             <p><strong>Адрес:</strong> {{ formattedAddress }}</p>
           </div>
 

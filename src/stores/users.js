@@ -13,7 +13,8 @@ export const useUsersStore = defineStore('users', {
   }),
 
   getters: {
-    getUserById: (state) => (userId) => state.users.find((user) => user.id === userId),
+    getUserById: (state) => (userId) =>
+      state.users.find((user) => user.id === userId),
     isUserViewed: (state) => (userId) => state.viewedUserIds.includes(userId),
   },
 
