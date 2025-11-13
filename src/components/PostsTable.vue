@@ -1,5 +1,6 @@
 <template>
   <div
+    ref="tableContainer"
     class="max-w-[600px] max-h-[600px] mx-auto overflow-auto rounded-lg shadow-lg border border-slate-200 dark:border-slate-700"
   >
     <table
@@ -63,16 +64,28 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { usePostsStore } from '@/stores/posts'
 import { useUsersStore } from '@/stores/users'
 import SortIcon from './SortIcon.vue'
+import { useInfiniteScroll } from '@/composables/useInfiniteScroll'
 
 const postsStore = usePostsStore()
 const usersStore = useUsersStore()
 
-// --- Используем геттер `srtedPosts` ---
-const displayedPosts = computed(() => postsStore.sortedPosts)
+// --- Используем геттер `paginatedPosts` ---
+const displayedPosts = computed(() => postsStore.paginatedPosts)
+
+const tableContainer = ref(null)
+
+const loadMore = () => {
+  // Загружаем еще, только если нет текущей загрузки и есть что загружать
+  if (!postsStore.isLoading && postsStore.hasMorePosts) {
+    postsStore.loadMorePosts()
+  }
+}
+
+useInfiniteScroll(tableContainer, loadMore)
 
 const getUserEmail = (userId) => {
   const user = usersStore.getUserById(userId)

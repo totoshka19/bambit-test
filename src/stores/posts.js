@@ -3,40 +3,35 @@ import { fetchPosts as apiFetchPosts } from '@/services/api'
 import { useUsersStore } from './users'
 
 export const usePostsStore = defineStore('posts', {
-  // 1. STATE
   state: () => ({
     posts: [],
     isLoading: false,
     error: null,
+    searchQuery: '',
     sortColumn: 'id',
     sortDirection: 'asc',
-    searchQuery: '',
+    itemsPerPage: 30,
+    currentPage: 1,
   }),
 
-  // 2. GETTERS
   getters: {
-    totalPosts: (state) => state.posts.length,
-    // --- GETTER ДЛЯ ОТСОРТИРОВАННЫХ ПОСТОВ ---
     /**
-     * Возвращает отсортированный массив постов.
+     * Возвращает отсортированный массив всех постов.
      * @returns {Array}
      */
     sortedPosts(state) {
-      // Создаем копию, чтобы не мутировать исходный массив
       const sorted = [...state.posts]
 
       if (!state.sortColumn) {
         return sorted
       }
 
-      // Получаем доступ к usersStore внутри геттера
       const usersStore = useUsersStore()
 
       sorted.sort((a, b) => {
         let valA = a[state.sortColumn]
         let valB = b[state.sortColumn]
 
-        // Особая логика для сортировки по автору (userId -> email)
         if (state.sortColumn === 'userId') {
           const userA = usersStore.getUserById(a.userId)
           const userB = usersStore.getUserById(b.userId)
@@ -44,11 +39,9 @@ export const usePostsStore = defineStore('posts', {
           valB = userB ? userB.email.toLowerCase() : ''
         }
 
-        // Приводим строки к нижнему регистру для корректной сортировки
         if (typeof valA === 'string') valA = valA.toLowerCase()
         if (typeof valB === 'string') valB = valB.toLowerCase()
 
-        // Логика сравнения
         if (valA < valB) {
           return state.sortDirection === 'asc' ? -1 : 1
         }
@@ -60,9 +53,25 @@ export const usePostsStore = defineStore('posts', {
 
       return sorted
     },
+
+    /**
+     * Возвращает порцию отсортированных постов для отображения.
+     * @returns {Array}
+     */
+    paginatedPosts() {
+      const end = this.currentPage * this.itemsPerPage
+      return this.sortedPosts.slice(0, end)
+    },
+
+    /**
+     * Проверяет, есть ли еще посты для загрузки.
+     * @returns {boolean}
+     */
+    hasMorePosts() {
+      return this.paginatedPosts.length < this.sortedPosts.length
+    },
   },
 
-  // 3. ACTIONS
   actions: {
     async fetchPosts(searchQuery = '') {
       this.isLoading = true
@@ -71,7 +80,8 @@ export const usePostsStore = defineStore('posts', {
       try {
         const data = await apiFetchPosts(searchQuery)
         this.posts = data
-        // Сбрасываем сортировку при новой загрузке
+        // Сбрасываем пагинацию и сортировку при новом поиске/загрузке
+        this.currentPage = 1
         this.sortColumn = 'id'
         this.sortDirection = 'asc'
       } catch (error) {
@@ -81,19 +91,20 @@ export const usePostsStore = defineStore('posts', {
       }
     },
 
-    // --- ACTION ДЛЯ СОРТИРОВКИ ---
-    /**
-     * Устанавливает параметры сортировки.
-     * @param {string} column - Ключ столбца для сортировки.
-     */
     sortBy(column) {
-      // Если кликнули по тому же столбцу, меняем направление
       if (this.sortColumn === column) {
         this.sortDirection = this.sortDirection === 'asc' ? 'desc' : 'asc'
       } else {
-        // Если кликнули по новому столбцу, устанавливаем его и направление 'asc'
         this.sortColumn = column
         this.sortDirection = 'asc'
+      }
+      // Сбрасываем пагинацию до первой страницы после сортировки
+      this.currentPage = 1
+    },
+
+    loadMorePosts() {
+      if (this.hasMorePosts) {
+        this.currentPage++
       }
     },
   },
