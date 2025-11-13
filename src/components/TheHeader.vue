@@ -1,6 +1,6 @@
 <template>
   <header class="bg-white dark:bg-slate-800 shadow-md p-4">
-    <div class="container mx-auto flex justify-center items-center">
+    <div class="container mx-auto flex justify-center items-center relative">
       <form @submit.prevent="handleSearch" class="flex gap-2 w-full max-w-md">
         <div class="relative w-full">
           <input
@@ -60,6 +60,9 @@
           <span v-else>Поиск</span>
         </button>
       </form>
+      <div class="absolute right-0">
+        <ThemeSwitcher />
+      </div>
     </div>
   </header>
 </template>
@@ -67,6 +70,7 @@
 <script setup>
 import { ref } from 'vue'
 import { usePostsStore } from '@/stores/posts'
+import ThemeSwitcher from './ThemeSwitcher.vue'
 
 const postsStore = usePostsStore()
 const localSearchQuery = ref('')

@@ -34,6 +34,7 @@
 import { onMounted } from 'vue'
 import { usePostsStore } from '@/stores/posts'
 import { useUsersStore } from '@/stores/users'
+import { useTheme } from '@/composables/useTheme'
 import TheHeader from '@/components/TheHeader.vue'
 import PostsTable from '@/components/PostsTable.vue'
 import UserCardModal from '@/components/UserCardModal.vue'
@@ -42,7 +43,10 @@ import SkeletonLoader from '@/components/SkeletonLoader.vue'
 const postsStore = usePostsStore()
 const usersStore = useUsersStore()
 
+const { initTheme } = useTheme()
+
 onMounted(() => {
+  initTheme()
   postsStore.fetchPosts()
   usersStore.fetchUsers()
   usersStore.loadViewedUsersFromStorage()
