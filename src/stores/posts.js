@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { fetchPosts } from '@/services/api'
+import { fetchPosts as apiFetchPosts } from '@/services/api'
 import { useUsersStore } from './users'
 
 export const usePostsStore = defineStore('posts', {
@@ -10,6 +10,7 @@ export const usePostsStore = defineStore('posts', {
     error: null,
     sortColumn: 'id',
     sortDirection: 'asc',
+    searchQuery: '',
   }),
 
   // 2. GETTERS
@@ -66,8 +67,9 @@ export const usePostsStore = defineStore('posts', {
     async fetchPosts(searchQuery = '') {
       this.isLoading = true
       this.error = null
+      this.searchQuery = searchQuery
       try {
-        const data = await fetchPosts(searchQuery)
+        const data = await apiFetchPosts(searchQuery)
         this.posts = data
         // Сбрасываем сортировку при новой загрузке
         this.sortColumn = 'id'

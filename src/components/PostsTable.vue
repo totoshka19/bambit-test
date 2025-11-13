@@ -1,7 +1,13 @@
 <template>
-  <div class="max-w-[600px] max-h-[600px] mx-auto overflow-auto rounded-lg shadow-lg border border-slate-200 dark:border-slate-700">
-    <table class="w-full table-fixed text-sm text-left text-gray-500 dark:text-gray-400">
-      <thead class="text-xs text-gray-700 uppercase bg-slate-50 dark:bg-slate-800 dark:text-gray-400 sticky top-0 z-10">
+  <div
+    class="max-w-[600px] max-h-[600px] mx-auto overflow-auto rounded-lg shadow-lg border border-slate-200 dark:border-slate-700"
+  >
+    <table
+      class="w-full table-fixed text-sm text-left text-gray-500 dark:text-gray-400"
+    >
+      <thead
+        class="text-xs text-gray-700 uppercase bg-slate-50 dark:bg-slate-800 dark:text-gray-400 sticky top-0 z-10"
+      >
         <tr>
           <th
             v-for="header in [
@@ -12,7 +18,10 @@
             ]"
             :key="header.key"
             scope="col"
-            :class="[header.width, 'px-4 py-3 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors']"
+            :class="[
+              header.width,
+              'px-4 py-3 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors',
+            ]"
             @click="handleSort(header.key)"
           >
             <div class="flex items-center justify-between w-full">
@@ -38,7 +47,10 @@
           <td class="px-4 py-2 max-w-0 truncate" :title="post.title">
             {{ post.title }}
           </td>
-          <td class="px-4 py-2 max-w-0 truncate" :title="getUserEmail(post.userId)">
+          <td
+            class="px-4 py-2 max-w-0 truncate"
+            :title="getUserEmail(post.userId)"
+          >
             {{ getUserEmail(post.userId) }}
           </td>
           <td class="px-4 py-2 max-w-0 truncate" :title="post.body">
