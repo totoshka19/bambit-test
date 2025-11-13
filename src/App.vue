@@ -27,6 +27,8 @@
       </div>
     </main>
   </div>
+
+  <UserCardModal />
 </template>
 
 <script setup>
@@ -35,6 +37,7 @@ import { usePostsStore } from '@/stores/posts'
 import { useUsersStore } from '@/stores/users'
 import TheHeader from '@/components/TheHeader.vue'
 import PostsTable from '@/components/PostsTable.vue'
+import UserCardModal from '@/components/UserCardModal.vue'
 
 const postsStore = usePostsStore()
 const usersStore = useUsersStore()
@@ -42,5 +45,6 @@ const usersStore = useUsersStore()
 onMounted(() => {
   postsStore.fetchPosts()
   usersStore.fetchUsers()
+  usersStore.loadViewedUsersFromStorage()
 })
 </script>

@@ -49,8 +49,10 @@
             {{ post.title }}
           </td>
           <td
-            class="px-4 py-2 max-w-0 truncate"
+            class="px-4 py-2 max-w-0 truncate cursor-pointer hover:underline"
+            :class="{ 'text-emerald-600 dark:text-emerald-400 font-semibold': usersStore.isUserViewed(post.userId) }"
             :title="getUserEmail(post.userId)"
+            @click="openUserModal(post.userId)"
           >
             {{ getUserEmail(post.userId) }}
           </td>
@@ -69,9 +71,15 @@ import { usePostsStore } from '@/stores/posts'
 import { useUsersStore } from '@/stores/users'
 import SortIcon from './SortIcon.vue'
 import { useInfiniteScroll } from '@/composables/useInfiniteScroll'
+import { useModalStore } from '@/stores/modal'
 
 const postsStore = usePostsStore()
 const usersStore = useUsersStore()
+const modalStore = useModalStore()
+
+const openUserModal = (userId) => {
+  modalStore.openModal(userId)
+}
 
 // --- Используем геттер `paginatedPosts` ---
 const displayedPosts = computed(() => postsStore.paginatedPosts)
