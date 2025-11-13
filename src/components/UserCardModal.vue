@@ -46,6 +46,7 @@
 import { computed, onMounted, onUnmounted } from 'vue'
 import { useModalStore } from '@/stores/modal'
 import { useUsersStore } from '@/stores/users'
+import { formatAddress, formatWebsiteURL } from '@/utils/formatters.js'
 
 const modalStore = useModalStore()
 const usersStore = useUsersStore()
@@ -55,16 +56,11 @@ const selectedUser = computed(() => {
 })
 
 const formattedAddress = computed(() => {
-  if (!selectedUser.value?.address) return 'Адрес не указан'
-  const { street, suite, city } = selectedUser.value.address
-  return [street, suite, city].filter(Boolean).join(', ')
+  return formatAddress(selectedUser.value?.address)
 })
 
 const websiteUrl = computed(() => {
-  if (!selectedUser.value?.website) return '#'
-  return selectedUser.value.website.startsWith('http')
-    ? selectedUser.value.website
-    : `//${selectedUser.value.website}`
+  return formatWebsiteURL(selectedUser.value?.website)
 })
 
 const handleKeydown = (event) => {

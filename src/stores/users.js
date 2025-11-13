@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { fetchUsers as apiFetchUsers } from '@/services/api'
+import { getFromLocalStorage, saveToLocalStorage } from '@/utils/localStorage'
 
 const VIEWED_USERS_STORAGE_KEY = 'viewed_users'
 
@@ -42,30 +43,14 @@ export const useUsersStore = defineStore('users', {
       }
     },
 
-    /**
-     * Сохраняет текущий список ID просмотренных пользователей в localStorage.
-     */
     saveViewedUsersToStorage() {
-      localStorage.setItem(VIEWED_USERS_STORAGE_KEY, JSON.stringify(this.viewedUserIds))
+      saveToLocalStorage(VIEWED_USERS_STORAGE_KEY, this.viewedUserIds)
     },
 
-    /**
-     * Загружает список ID просмотренных пользователей из localStorage при инициализации приложения.
-     * Это позволяет сохранять состояние "просмотрено" между сессиями.
-     */
     loadViewedUsersFromStorage() {
-      const viewed = localStorage.getItem(VIEWED_USERS_STORAGE_KEY)
-      if (viewed) {
-        try {
-          const parsed = JSON.parse(viewed)
-          if (Array.isArray(parsed)) {
-            this.viewedUserIds = parsed
-          } else {
-            this.viewedUserIds = []
-          }
-        } catch {
-          this.viewedUserIds = []
-        }
+      const viewed = getFromLocalStorage(VIEWED_USERS_STORAGE_KEY, [])
+      if (Array.isArray(viewed)) {
+        this.viewedUserIds = viewed
       }
     },
   },
