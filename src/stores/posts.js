@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { fetchPosts as apiFetchPosts } from '@/services/api'
 import { useUsersStore } from './users'
+import { POSTS_PER_PAGE } from '@/utils/constants'
 
 export const usePostsStore = defineStore('posts', {
   state: () => ({
@@ -10,7 +11,7 @@ export const usePostsStore = defineStore('posts', {
     searchQuery: '',
     sortColumn: 'id',
     sortDirection: 'asc',
-    itemsPerPage: 30,
+    itemsPerPage: POSTS_PER_PAGE,
     currentPage: 1,
   }),
 

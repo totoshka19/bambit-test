@@ -1,4 +1,5 @@
 import { onMounted, onUnmounted } from 'vue'
+import { INFINITE_SCROLL_THRESHOLD } from '@/utils/constants'
 
 /**
  * Composable для реализации infinite scroll.
@@ -12,7 +13,7 @@ export function useInfiniteScroll(scrollComponent, callback) {
     const { scrollTop, scrollHeight, clientHeight } = scrollComponent.value
 
     // Вызываем callback, если пользователь доскроллил до 85% контейнера
-    if (scrollTop + clientHeight >= scrollHeight * 0.85) {
+    if (scrollTop + clientHeight >= scrollHeight * INFINITE_SCROLL_THRESHOLD) {
       callback()
     }
   }

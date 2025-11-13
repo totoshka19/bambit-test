@@ -1,7 +1,11 @@
 <template>
   <div
     ref="tableContainer"
-    class="max-w-[600px] max-h-[600px] mx-auto overflow-auto rounded-lg shadow-lg border border-slate-200 dark:border-slate-700"
+    class="mx-auto overflow-auto rounded-lg shadow-lg border border-slate-200 dark:border-slate-700"
+    :style="{
+      maxWidth: `${TABLE_MAX_WIDTH_PX}px`,
+      maxHeight: `${TABLE_MAX_HEIGHT_PX}px`
+    }"
   >
     <table
       class="w-full table-fixed text-sm text-left text-gray-500 dark:text-gray-400"
@@ -72,6 +76,7 @@ import { useUsersStore } from '@/stores/users'
 import SortIcon from './SortIcon.vue'
 import { useInfiniteScroll } from '@/composables/useInfiniteScroll'
 import { useModalStore } from '@/stores/modal'
+import { TABLE_MAX_WIDTH_PX, TABLE_MAX_HEIGHT_PX } from '@/utils/constants'
 
 const postsStore = usePostsStore()
 const usersStore = useUsersStore()
