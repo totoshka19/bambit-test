@@ -1,49 +1,26 @@
 <template>
   <div class="max-w-[600px] max-h-[600px] mx-auto overflow-auto rounded-lg shadow-lg border border-slate-200 dark:border-slate-700">
-    <table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+    <table class="w-full table-fixed text-sm text-left text-gray-500 dark:text-gray-400">
       <thead class="text-xs text-gray-700 uppercase bg-slate-50 dark:bg-slate-800 dark:text-gray-400 sticky top-0 z-10">
         <tr>
-          <!-- Заголовок ID -->
-          <th scope="col" class="px-4 py-3 w-1/12 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" @click="handleSort('id')">
+          <th
+            v-for="header in [
+              { key: 'id', label: 'ID', width: 'w-[12%]' },
+              { key: 'title', label: 'Заголовок', width: 'w-[28%]' },
+              { key: 'userId', label: 'Автор', width: 'w-[30%]' },
+              { key: 'body', label: 'Контент', width: 'w-[30%]' },
+            ]"
+            :key="header.key"
+            scope="col"
+            :class="[header.width, 'px-4 py-3 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors']"
+            @click="handleSort(header.key)"
+          >
             <div class="flex items-center justify-between w-full">
-              <span>ID</span>
-              <span v-if="postsStore.sortColumn === 'id'">
-                <svg v-if="postsStore.sortDirection === 'asc'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" /></svg>
-                <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
-              </span>
-            </div>
-          </th>
-
-          <!-- Заголовок Title -->
-          <th scope="col" class="px-4 py-3 w-4/12 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" @click="handleSort('title')">
-            <div class="flex items-center justify-between w-full">
-              <span>Заголовок</span>
-              <span v-if="postsStore.sortColumn === 'title'">
-                <svg v-if="postsStore.sortDirection === 'asc'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" /></svg>
-                <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
-              </span>
-            </div>
-          </th>
-
-          <!-- Заголовок Author -->
-          <th scope="col" class="px-4 py-3 w-3/12 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" @click="handleSort('userId')">
-            <div class="flex items-center justify-between w-full">
-              <span>Автор</span>
-              <span v-if="postsStore.sortColumn === 'userId'">
-                <svg v-if="postsStore.sortDirection === 'asc'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" /></svg>
-                <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
-              </span>
-            </div>
-          </th>
-
-          <!-- Заголовок Body -->
-          <th scope="col" class="px-4 py-3 w-4/12 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" @click="handleSort('body')">
-            <div class="flex items-center justify-between w-full">
-              <span>Контент</span>
-              <span v-if="postsStore.sortColumn === 'body'">
-                <svg v-if="postsStore.sortDirection === 'asc'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" /></svg>
-                <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
-              </span>
+              <span>{{ header.label }}</span>
+              <SortIcon
+                v-if="postsStore.sortColumn === header.key"
+                :direction="postsStore.sortDirection"
+              />
             </div>
           </th>
         </tr>
@@ -77,6 +54,7 @@
 import { computed } from 'vue'
 import { usePostsStore } from '@/stores/posts'
 import { useUsersStore } from '@/stores/users'
+import SortIcon from './SortIcon.vue'
 
 const postsStore = usePostsStore()
 const usersStore = useUsersStore()
