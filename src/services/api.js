@@ -18,21 +18,16 @@ const handleResponse = async (response) => {
 
 /**
  * Загружает посты с сервера.
- * Поддерживает фильтрацию по заголовку (title_like).
  * @param {string} [searchQuery=''] - Строка для поиска в заголовках постов.
  * @returns {Promise<Array>} - Promise с массивом постов.
  */
 export const fetchPosts = async (searchQuery = '') => {
-  try {
-    const url = searchQuery
-      ? `${BASE_URL}/posts?title_like=${encodeURIComponent(searchQuery)}`
-      : `${BASE_URL}/posts`
+  const url = searchQuery
+    ? `${BASE_URL}/posts?title_like=${encodeURIComponent(searchQuery)}`
+    : `${BASE_URL}/posts`
 
-    const response = await fetch(url)
-    return handleResponse(response)
-  } catch (error) {
-    throw error
-  }
+  const response = await fetch(url)
+  return handleResponse(response)
 }
 
 /**
@@ -40,10 +35,6 @@ export const fetchPosts = async (searchQuery = '') => {
  * @returns {Promise<Array>} - Promise с массивом пользователей.
  */
 export const fetchUsers = async () => {
-  try {
-    const response = await fetch(`${BASE_URL}/users`)
-    return handleResponse(response)
-  } catch (error) {
-    throw error
-  }
+  const response = await fetch(`${BASE_URL}/users`)
+  return handleResponse(response)
 }

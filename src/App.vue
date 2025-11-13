@@ -11,18 +11,40 @@
     </header>
 
     <main class="container mx-auto p-4 md:p-8">
-      <h2 class="text-xl mb-4">Контент приложения будет здесь</h2>
-      <p>Используем стандартную палитру Tailwind CSS.</p>
-      <button
-        class="mt-4 px-4 py-2 bg-orange-500 text-white rounded-md font-semibold hover:bg-orange-600 transition-colors"
+      <div
+        v-if="postsStore.isLoading || usersStore.isLoading"
+        class="text-center"
       >
-        Тестовая кнопка
-      </button>
+        <p class="text-lg animate-pulse">Загрузка данных...</p>
+      </div>
+
+      <div
+        v-else-if="postsStore.error || usersStore.error"
+        class="text-center text-red-500"
+      >
+        <p>Не удалось загрузить данные. Пожалуйста, попробуйте позже.</p>
+        <p class="text-sm mt-2">{{ postsStore.error || usersStore.error }}</p>
+      </div>
+
+      <div v-else>
+        <h2 class="text-xl mb-4">Данные загружены!</h2>
+        <p>Постов: {{ postsStore.totalPosts }}</p>
+        <p>Пользователей: {{ usersStore.users.length }}</p>
+      </div>
     </main>
   </div>
 </template>
 
-<script setup></script>
+<script setup>
+import { onMounted } from 'vue'
+import { usePostsStore } from '@/stores/posts'
+import { useUsersStore } from '@/stores/users'
 
-<style scoped></style>
-git
+const postsStore = usePostsStore()
+const usersStore = useUsersStore()
+
+onMounted(() => {
+  postsStore.fetchPosts()
+  usersStore.fetchUsers()
+})
+</script>
