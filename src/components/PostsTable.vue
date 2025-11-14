@@ -3,9 +3,9 @@
     ref="tableContainer"
     class="mx-auto overflow-y-auto overflow-x-hidden relative rounded-lg shadow-lg border border-slate-200 dark:border-slate-700"
     :style="{
-    maxWidth: `${TABLE_MAX_WIDTH_PX}px`,
-    maxHeight: `${TABLE_MAX_HEIGHT_PX}px`
-  }"
+      maxWidth: `${TABLE_MAX_WIDTH_PX}px`,
+      maxHeight: `${TABLE_MAX_HEIGHT_PX}px`,
+    }"
   >
     <table
       class="w-full table-fixed text-sm text-left text-gray-500 dark:text-gray-400"
@@ -44,25 +44,28 @@
         <tr
           v-for="post in displayedPosts"
           :key="post.id"
-                         class="bg-white dark:bg-slate-900 border-b dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
-                         >
-        <td class="px-4 py-2 font-medium text-gray-900 dark:text-white">
-          {{ post.id }}
-        </td>
-        <td class="px-4 py-2 max-w-0 truncate" :title="post.title">
-          {{ post.title }}
-        </td>
-        <td
-          class="px-4 py-2 max-w-0 truncate cursor-pointer hover:underline"
-          :class="{ 'text-emerald-600 dark:text-emerald-400 font-semibold': usersStore.isUserViewed(post.userId) }"
-          :title="getUserEmail(post.userId)"
-          @click="openUserModal(post.userId)"
+          class="bg-white dark:bg-slate-900 border-b dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
         >
-          {{ getUserEmail(post.userId) }}
-        </td>
-        <td class="px-4 py-2 max-w-0 truncate" :title="post.body">
-          {{ post.body }}
-        </td>
+          <td class="px-4 py-2 font-medium text-gray-900 dark:text-white">
+            {{ post.id }}
+          </td>
+          <td class="px-4 py-2 max-w-0 truncate" :title="post.title">
+            {{ post.title }}
+          </td>
+          <td
+            class="px-4 py-2 max-w-0 truncate cursor-pointer hover:underline"
+            :class="{
+              'text-emerald-600 dark:text-emerald-400 font-semibold':
+                usersStore.isUserViewed(post.userId),
+            }"
+            :title="getUserEmail(post.userId)"
+            @click="openUserModal(post.userId)"
+          >
+            {{ getUserEmail(post.userId) }}
+          </td>
+          <td class="px-4 py-2 max-w-0 truncate" :title="post.body">
+            {{ post.body }}
+          </td>
         </tr>
       </TransitionGroup>
     </table>
