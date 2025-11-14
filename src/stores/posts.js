@@ -2,12 +2,12 @@ import { defineStore } from 'pinia'
 import { fetchPosts as apiFetchPosts } from '@/services/api'
 import { useUsersStore } from './users'
 import { POSTS_PER_PAGE } from '@/utils/constants'
+import { useErrorStore } from './error'
 
 export const usePostsStore = defineStore('posts', {
   state: () => ({
     posts: [],
     isLoading: false,
-    error: null,
     searchQuery: '',
     sortColumn: 'id',
     sortDirection: 'asc',
@@ -76,7 +76,6 @@ export const usePostsStore = defineStore('posts', {
   actions: {
     async fetchPosts(searchQuery = '') {
       this.isLoading = true
-      this.error = null
       this.searchQuery = searchQuery
       try {
         const data = await apiFetchPosts(searchQuery)
@@ -85,8 +84,9 @@ export const usePostsStore = defineStore('posts', {
         this.currentPage = 1
         this.sortColumn = 'id'
         this.sortDirection = 'asc'
-      } catch (error) {
-        this.error = error
+      } catch {
+        const errorStore = useErrorStore()
+        errorStore.addError('Не удалось загрузить посты.')
       } finally {
         this.isLoading = false
       }

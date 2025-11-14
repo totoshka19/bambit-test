@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { fetchUsers as apiFetchUsers } from '@/services/api'
 import { getFromLocalStorage, saveToLocalStorage } from '@/utils/localStorage'
+import { useErrorStore } from './error'
 
 const VIEWED_USERS_STORAGE_KEY = 'viewed_users'
 
@@ -8,7 +9,6 @@ export const useUsersStore = defineStore('users', {
   state: () => ({
     users: [],
     isLoading: false,
-    error: null,
     viewedUserIds: [],
   }),
 
@@ -21,12 +21,12 @@ export const useUsersStore = defineStore('users', {
   actions: {
     async fetchUsers() {
       this.isLoading = true
-      this.error = null
       try {
         const data = await apiFetchUsers()
         this.users = data
-      } catch (error) {
-        this.error = error
+      } catch {
+        const errorStore = useErrorStore()
+        errorStore.addError('Не удалось загрузить пользователей.')
       } finally {
         this.isLoading = false
       }

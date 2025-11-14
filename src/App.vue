@@ -14,13 +14,6 @@
         <SkeletonLoader />
       </div>
 
-      <div
-        v-else-if="postsStore.error || usersStore.error"
-        class="text-center text-red-500"
-      >
-        <p>Не удалось загрузить данные. Пожалуйста, попробуйте позже.</p>
-      </div>
-
       <div v-else>
         <PostsTable />
       </div>
@@ -28,6 +21,7 @@
   </div>
 
   <UserCardModal />
+  <ErrorNotification />
 </template>
 
 <script setup>
@@ -39,6 +33,7 @@ import TheHeader from '@/components/TheHeader.vue'
 import PostsTable from '@/components/PostsTable.vue'
 import UserCardModal from '@/components/UserCardModal.vue'
 import SkeletonLoader from '@/components/SkeletonLoader.vue'
+import ErrorNotification from '@/components/ErrorNotification.vue'
 
 const postsStore = usePostsStore()
 const usersStore = useUsersStore()
